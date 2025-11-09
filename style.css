@@ -1,0 +1,52 @@
+body{
+    margin:0;
+    display: flex;
+    height:100vh;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+p{
+    position: absolute;
+    right:0;
+    top:0;
+    margin-right:10px;
+}
+
+.container{
+    text-align: center;
+    margin:3px;
+}
+
+
+.imgcontainer{
+    /* display: none; */
+    flex-direction: column;
+}
+
+input{
+    width:300px;
+    display: block;
+    margin: auto;
+}
+
+.btn{
+margin-bottom: 30px;
+cursor: pointer;
+}
+
+.imgcontainer .btn{
+    width: fit-content;
+    display: block;
+    margin: auto;
+}
+
+.btn:disabled{
+    cursor: not-allowed;
+}
+
+img{
+ border-radius:50%;
+}
+
