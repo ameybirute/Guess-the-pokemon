@@ -9,9 +9,7 @@ let pokemonName = "";
 let data = 0;
 document.getElementById("scoreclass").innerText = data;
 
-
-
-getBtn.addEventListener("click",async function(){
+async function generate(){
     try {
         const randomId = Math.floor(Math.random() * 1025) + 1;
         const url = `https://pokeapi.co/api/v2/pokemon/${randomId}`;
@@ -22,25 +20,29 @@ getBtn.addEventListener("click",async function(){
         pokemonName = data.name;
         
     } catch (error) {
-        
+        console.error("Error fetching Pokémon:", error);
     }
-})
+}
+
+getBtn.addEventListener("click",generate)
 
 submitBtn.addEventListener("click",function(){
 const userGuess = pokemonInput.value.toLowerCase();
     if(userGuess == pokemonName ){
         submitBtn.style.backgroundColor = "green";
         increment();
+        generate();
     }
     else{
         submitBtn.style.backgroundColor = "red";
         pokemonInput.value = "";
         data = 0;
+        document.getElementById("scoreclass").innerText = data;
     }
     
 })
 
 function increment() {
     data = data + 1;
-    document.getElementById("counting").innerText = data;
+    document.getElementById("scoreclass").innerText = data;
 }
